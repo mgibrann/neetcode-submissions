@@ -1,0 +1,27 @@
+class Solution {
+    isPalindrome(s: string): boolean {
+        let left = 0
+        let right = s.length - 1
+
+        while (left < right) {
+            // skip character execpt alphabet or number
+            while (left < right && !this.isAlphanumeric(s[left])) left++
+            while (left < right && !this.isAlphanumeric(s[right])) right--
+
+            if (s[left].toLowerCase() !== s[right].toLowerCase()) return false
+
+            left++
+            right--
+        }
+
+        return true
+    }
+
+    private isAlphanumeric(c: string): boolean {
+        return (
+            (c >= "a" && c <= "z") ||
+            (c >= "A" && c <= "Z") ||
+            (c >= "0" && c <= "9")
+        )
+    }
+}
